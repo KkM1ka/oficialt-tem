@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mix Gelado 12.0 | Autoatendimento</title><style>*{box-sizing:border-box}body{margin:0;background:#fff5f5;font:17px Arial,sans-serif;color:#292020}header{background:#df1232;color:white;padding:24px 5%;display:flex;justify-content:space-between;align-items:center}header strong{font-size:30px}main{max-width:1300px;margin:auto;padding:25px;display:grid;grid-template-columns:1fr 330px;gap:24px}h1{font-size:36px;margin:10px 0}button{font:inherit;font-weight:bold;border:0;border-radius:12px;padding:14px;cursor:pointer;background:#df1232;color:white}button:focus-visible{outline:3px solid #333;outline-offset:3px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}nav button{background:white;color:#df1232;border:1px solid #df1232}nav button.active{background:#df1232;color:white}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.product,aside{background:white;border-radius:20px;padding:20px;box-shadow:0 4px 20px #7300150b}.product{text-align:center}.art{font-size:76px;background:#fff0f2;border-radius:15px;padding:20px}.product h3{margin-bottom:8px}.price{color:#df1232;font-size:23px;font-weight:bold}.product button,aside>button,dialog>button{width:100%}aside{align-self:start;position:sticky;top:15px}.item{padding:12px 0;border-bottom:1px solid #eee}.line{display:flex;justify-content:space-between;align-items:center;gap:8px}.qty{display:flex;align-items:center;gap:12px;margin-top:8px}.qty button{padding:8px 15px}.total{font-size:24px;margin:24px 0}button:disabled{opacity:.4;cursor:not-allowed}dialog{border:0;border-radius:22px;padding:30px;width:min(420px,90vw);text-align:center}dialog::backdrop{background:#0008}dialog button{margin-top:10px}.secondary{background:#eee;color:#333}footer{text-align:center;padding:20px;color:#765}.number{font-size:65px;color:#df1232;font-weight:bold}@media(max-width:750px){main{grid-template-columns:1fr;padding:15px}aside{position:static}header strong{font-size:24px}h1{font-size:28px}}</style><style>body.welcome-open{overflow:hidden}.welcome{position:fixed;inset:0;z-index:10;background:#e71939;color:white;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:6vw;gap:3vw;overflow:auto;background-image:radial-gradient(circle at 85% 35%,#ff5267,transparent 48%)}.welcome[hidden]{display:none}.welcome-brand{font-size:clamp(22px,3vw,42px);font-weight:900;letter-spacing:-1px}.welcome h1{font-size:clamp(44px,7vw,110px);line-height:.94;letter-spacing:-.055em;margin:30px 0}.welcome p{font-size:clamp(17px,2vw,26px);line-height:1.5}.welcome button{background:white;color:#df1232;padding:22px 35px;font-size:clamp(19px,2vw,28px);box-shadow:0 8px 0 #a90c26;border-radius:50px;margin:20px 0}.welcome small{display:block;opacity:.85}.hero-art{position:relative;text-align:center}.hero-art svg{width:100%;max-height:72vh;filter:drop-shadow(0 18px 12px #970b2944)}.hero-tag{display:inline-block;background:white;color:#df1232;border-radius:30px;padding:10px 20px;font-weight:bold;transform:rotate(-5deg)}@media(max-width:700px){.welcome{grid-template-columns:1fr;text-align:center;gap:0;padding:25px}.hero-art{grid-row:1}.hero-art svg{max-height:32vh}.welcome h1{margin:15px 0}.welcome p{margin:8px 0}}</style><style>#receipt{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;background:radial-gradient(circle at top,#ff5267,#e71939 65%);color:white;padding:24px;overflow:auto}#receipt[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}#receipt h2{font-size:clamp(28px,5vw,64px);margin:0}#receipt p{margin:5px 0}.receipt-ticket{background:white;color:#555;border-radius:24px;padding:24px;width:min(560px,95%);box-shadow:0 12px 35px #99001f44}.receipt-ticket .number{font-size:clamp(80px,13vw,150px);line-height:1.1}.receipt-check{background:white;color:#e71939;border-radius:50%;width:64px;height:64px;display:grid;place-items:center;font-size:40px;font-weight:bold}#receipt>button{width:min(560px,95%);border:2px solid white;background:transparent;border-radius:40px;padding:18px}</style><style>#admin{position:fixed;inset:0;z-index:50;background:white;padding:24px max(24px,calc((100vw - 680px)/2));overflow:auto;text-align:left}#admin[hidden]{display:none}#adminForm>button{margin-top:12px}#admin h2{color:#df1232}.admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee}.admin-row input{width:115px;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit}.welcome .admin-access{display:block;font-size:14px;padding:10px 16px;background:transparent;color:white;box-shadow:none;border:1px solid #ffffff88;margin:24px 0 0}#adminForm>button{width:100%}#adminStatus{font-size:14px;color:#a20b25}</style><style>.paypage[hidden]{display:none}.paycard{max-width:600px;margin:40px auto;background:white;padding:30px;border-radius:24px}.paycard button{display:block;width:100%;margin:12px 0}</style><style>
+#adminLogin{position:fixed;inset:0;z-index:60;background:linear-gradient(135deg,#e71939,#9f0928);display:flex;align-items:center;justify-content:center;padding:20px;color:#292020}
+#adminLogin[hidden]{display:none}
+.login-card{background:#fff;width:min(440px,100%);padding:32px;border-radius:24px;box-shadow:0 20px 60px #57001455}
+.login-card .login-mark{font-size:42px;text-align:center;margin-bottom:8px}
+.login-card h2{text-align:center;color:#df1232;margin:8px 0}
+.login-card p{text-align:center;color:#765;margin:0 0 22px}
+.login-card label{display:block;font-weight:bold;margin:14px 0 6px}
+.login-card input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font:inherit}
+.login-card button{width:100%;margin-top:14px}
+#loginStatus{min-height:22px;color:#b00020;font-size:14px;text-align:center;margin-top:12px}
+#adminLogout{background:#fff;color:#df1232;border:1px solid #df1232;width:auto;padding:10px 14px}
+</style></head><body class="welcome-open"><div id="notice" role="status" hidden style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;background:#252525;color:white;padding:16px 24px;border-radius:12px;max-width:90vw;box-shadow:0 4px 20px #0004"></div><section id="welcome" class="welcome" aria-label="Tela inicial"><div><div class="welcome-brand">❄ MIX GELADO</div><h1>Seu dia<br>mais doce!</h1><p>Casquinhas cremosas, sorvetes irresistíveis e milkshakes geladinhos.</p><button onclick="startOrder()">Toque para começar →</button><small>Faça seu pedido aqui • Autoatendimento</small><button class="admin-access" type="button" onclick="openAdmin()">⚙ Área do desenvolvedor</button></div><div class="hero-art"><svg viewBox="0 0 520 500" role="img" aria-label="Ilustração de casquinha e milkshake"><circle cx="260" cy="245" r="220" fill="#fff" opacity=".14"/><g transform="rotate(-12 170 250)"><path d="M75 255 L260 255 L170 470 Z" fill="#e8ad65" stroke="#fff0ce" stroke-width="5"/><path d="M95 295 L215 365 M115 345 L190 390 M230 290 L125 350 M210 340 L150 405" stroke="#ba783e" stroke-width="5" opacity=".6"/><path d="M70 260 Q35 215 95 190 Q65 150 125 130 Q105 95 155 75 Q195 50 180 22 Q255 70 205 110 Q270 135 235 175 Q295 210 260 260 Z" fill="#fff9ed"/><path d="M100 190 Q170 215 235 175 M125 130 Q170 155 205 110" fill="none" stroke="#efd9c8" stroke-width="9" stroke-linecap="round"/></g><g transform="rotate(10 370 310)"><path d="M390 190 L425 85" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M390 190 L425 85" stroke="#ffb6c5" stroke-width="7" stroke-dasharray="14 14"/><path d="M285 210 L465 210 L440 445 Q375 465 310 445 Z" fill="#fff"/><path d="M292 235 L458 235 L440 390 L310 390 Z" fill="#f7a4b7"/><ellipse cx="375" cy="210" rx="92" ry="25" fill="#ffe5eb"/><circle cx="375" cy="330" r="42" fill="#e71939"/><text x="375" y="344" text-anchor="middle" fill="white" font-size="40">❄</text></g><g fill="white"><path d="M55 70 l8 20 20 8-20 8-8 20-8-20-20-8 20-8z"/><path d="M470 30 l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g></svg><div class="hero-tag">Felicidade em cada sabor!</div></div></section><div id="ordering" inert><header><strong>⛄ MIX GELADO</strong><span>Autoatendimento</span></header><main><section><h1>Qual é o seu sabor de hoje?</h1><p>Escolha sua sobremesa favorita!</p><nav id="categories" aria-label="Categorias"></nav><div class="products" id="products"></div></section><aside><h2>🛒 Seu pedido</h2><div id="cart" aria-live="polite"></div><div class="line total"><b>Total</b><b id="total">R$ 0,00</b></div><button id="checkout" onclick="openPayment()">Finalizar pedido</button><button class="secondary" style="margin-top:10px" onclick="resetCart()">Limpar pedido</button></aside></main><footer>Projeto demonstrativo • Pagamento simulado • Marca fictícia</footer></div><section id="payment" hidden class="paypage"><header><strong>⛄ MIX GELADO</strong><span>Etapa 2 de 2</span></header><div class="paycard"><h1>Pagamento</h1><div id="payItems"></div><h2 id="payTotal"></h2><h2>Como deseja pagar?</h2><p>Simulação de pagamento, sem cobrança real.</p><button onclick="finish('Pix')">Pix</button><button onclick="finish('Crédito')">Cartão de crédito</button><button onclick="finish('Débito')">Cartão de débito</button><button class="secondary" onclick="backPayment()">Voltar ao cardápio</button></div></section><dialog id="receipt" aria-labelledby="thanks"><div class="welcome-brand">❄ MIX GELADO</div><div class="receipt-check">✓</div><h2 id="thanks">Obrigado pelo seu pedido!</h2><p>Seu momento mais doce está chegando.</p><div class="receipt-ticket"><b>NÚMERO DO SEU PEDIDO</b><div class="number" id="number"></div><p>Aguarde seu número ser chamado no balcão.</p><p id="summary"></p></div><button onclick="receipt.close();showWelcome()">Voltar à tela inicial</button><p>Agradecemos a sua preferência! 🍦</p></dialog>
+<section id="adminLogin" hidden aria-label="Login do desenvolvedor">
+  <div class="login-card">
+    <div class="login-mark">❄</div>
+    <h2>Acesso do desenvolvedor</h2>
+    <p>Entre com seu e-mail e senha para administrar a MIX GELADO.</p>
+    <form id="loginForm" onsubmit="return loginAdmin(event)" novalidate>
+      <label for="adminEmail">E-mail</label>
+      <input id="adminEmail" type="text" inputmode="email" autocomplete="username" required placeholder="admin@mixgelado.com">
+      <label for="adminPassword">Senha</label>
+      <input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Digite sua senha">
+      <button type="button" onclick="loginAdmin()">Entrar na administração</button>
+      <button type="button" class="secondary" onclick="cancelAdminLogin()">Voltar à loja</button>
+      <div id="loginStatus" role="alert"></div>
+    </form>
+  </div>
+</section>
+<section id="admin" hidden aria-label="Área do desenvolvedor">
+  <div class="line"><h2>⚙ Área do desenvolvedor</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="adminLogout" type="button" onclick="logoutAdmin()">Sair da conta</button><button class="secondary" style="width:auto" onclick="closeAdmin()">✕ Fechar</button></div></div>
+  <p>Gerencie o catálogo da MIX GELADO. As alterações ficam salvas neste navegador e atualizam a tela do cliente.</p>
+  <form id="adminForm" onsubmit="return saveProduct(event)" novalidate>
+    <input type="hidden" id="editId">
+    <label>Nome do produto</label><input id="pName" required maxlength="70" placeholder="Ex.: Açaí com banana" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;font:inherit">
+    <label>Preço (R$)</label><input id="pPrice" type="number" required min="0.01" step="0.01" placeholder="12,90" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;font:inherit">
+    <label>Categoria</label><select id="pCat" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;font:inherit"><option>Casquinhas</option><option>Sorvetes</option><option>Milkshakes</option><option>Novidades</option><option>Combos</option></select>
+    <label>Descrição</label><input id="pDesc" maxlength="120" placeholder="Descrição opcional" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;font:inherit">
+    <label>Imagem (URL opcional)</label><input id="pImage" type="url" placeholder="https://..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;font:inherit">
+    <label>Ou enviar imagem do computador</label><input id="pFile" type="file" accept="image/*" style="width:100%;padding:10px">
+    <label style="display:block;margin:10px 0"><input id="pTrend" type="checkbox"> Mostrar em “Em alta”</label>
+    <label style="display:block;margin:10px 0"><input id="pFresh" type="checkbox"> Marcar como “Novidade”</label>
+    <button type="button" id="saveProductBtn" onclick="saveProduct()">＋ Salvar produto</button>
+    <button type="button" class="secondary" onclick="clearProductForm()" style="width:100%;margin-top:8px">Limpar formulário</button>
+    <p id="adminStatus" role="status"></p>
+  </form>
+  <h2>Produtos cadastrados</h2><div id="adminProducts"></div>
+  <button class="secondary" onclick="closeAdmin()" style="width:100%;margin-top:20px">Voltar para a loja</button>
+</section>
+<script>const defaults=[{id:1,name:'Casquinha de baunilha',cat:'Casquinhas',price:400,icon:'🍦'},{id:2,name:'Casquinha mista',cat:'Casquinhas',price:500,icon:'🍦'},{id:3,name:'Sundae de morango',cat:'Sorvetes',price:900,icon:'🍨'},{id:4,name:'Sundae de chocolate',cat:'Sorvetes',price:1000,icon:'🍫'},{id:5,name:'Milkshake de morango',cat:'Milkshakes',price:1400,icon:'🥤'},{id:6,name:'Milkshake de chocolate',cat:'Milkshakes',price:1500,icon:'🥤'},{id:7,name:'Milkshake de baunilha',cat:'Milkshakes',price:1300,icon:'🥛'},{id:8,name:'Sorvete de frutas',cat:'Sorvetes',price:800,icon:'🍧'}]; const key='mixGeladoCatalog8', salesKey='mixGeladoSales8'; const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); function catalog(){try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(saved))return saved;}catch(e){}const x=new XMLHttpRequest();try{x.open('GET','/api/catalog',false);x.send();if(x.status===200){const a=JSON.parse(x.responseText);if(Array.isArray(a))return a;}}catch(e){}return menuCache||defaults.map(p=>({...p}));} let menuCache=null; function sales(){try{return JSON.parse(localStorage.getItem(salesKey)||'{}')}catch{return {}}} function art(p){return p.image&&/^(https?:\/\/|data:image\/(png|jpeg|webp|gif);base64,)/i.test(p.image)?`<img src="${esc(p.image)}" alt="${esc(p.name)}" style="width:100%;height:140px;object-fit:cover;border-radius:12px" onerror="this.hidden=true">`:esc(p.icon||'🍦')};let menu=catalog();let category='Todos',cart={},order=loadOrder();const $=id=>document.getElementById(id),money=n=>(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});const payment=$('payment'),receipt=$('receipt');function renderMenu(){$('categories').innerHTML=['Todos','Em alta','Novidades','Casquinhas','Sorvetes','Milkshakes'].map(c=>`<button class="${c===category?'active':''}" onclick="choose('${c}')">${c}</button>`).join('');$('products').innerHTML=menu.filter(p=>category==='Todos'||p.cat===category||(category==='Em alta'&&(p.trend||sales()[p.id]>0))||(category==='Novidades'&&p.fresh)).sort((a,b)=>category==='Em alta'?(sales()[b.id]||0)-(sales()[a.id]||0):0).map(p=>`<article class="product"><div class="art">${art(p)}</div><h3>${esc(p.name)}</h3><small>${esc(p.desc||'')}</small>${p.trend?'<p>🔥 Em alta</p>':''}${p.fresh?'<p>✨ Novidade</p>':''}<p class="price">${money(p.price)}</p><button onclick="change(${p.id},1)">+ Adicionar</button></article>`).join('')}function choose(c){category=c;renderMenu()}function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];renderCart()}function total(){return menu.reduce((s,p)=>s+p.price*(cart[p.id]||0),0)}function renderCart(){$('cart').innerHTML=menu.filter(p=>cart[p.id]).map(p=>`<div class="item"><div class="line"><b>${esc(p.name)}</b><span>${money(p.price*cart[p.id])}</span></div><div class="qty"><button aria-label="Remover ${esc(p.name)}" onclick="change(${p.id},-1)">−</button>${cart[p.id]}<button aria-label="Adicionar ${esc(p.name)}" onclick="change(${p.id},1)">+</button></div></div>`).join('')||'<p>Seu carrinho está vazio.</p>';$('total').textContent=money(total());$('checkout').disabled=!total()}function resetCart(){cart={};renderCart()}function loadOrder(){try{return Math.max(0,parseInt(localStorage.getItem('mixGeladoOrder')||'0',10)||0)}catch{return 0}}function nextOrder(){order++;try{localStorage.setItem('mixGeladoOrder',String(order))}catch{}return order}receipt.addEventListener('cancel',e=>e.preventDefault());function finish(method){if(!total())return;try{const counts=sales();for(const id in cart)counts[id]=(counts[id]||0)+cart[id];localStorage.setItem(salesKey,JSON.stringify(counts))}catch{}$('number').textContent=String(nextOrder()).padStart(3,'0');$('summary').textContent=money(total())+' • '+method+' (simulado)';backPayment();resetCart();choose('Todos');receipt.showModal()}function notify(message){$('notice').textContent=message;$('notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{$('notice').hidden=true},6500)}let noticeTimer;const priceKey=key;function loadPrices(){menu=catalog();for(const id in cart)if(!menu.some(p=>String(p.id)===id))delete cart[id]}loadPrices();renderMenu();renderCart();function startOrder(){loadPrices();renderMenu();renderCart();document.getElementById('welcome').hidden=true;document.getElementById('ordering').inert=false;document.body.classList.remove('welcome-open');window.scrollTo(0,0);document.querySelector('#categories button')?.focus()}function showWelcome(){document.getElementById('welcome').hidden=false;document.getElementById('ordering').inert=true;document.body.classList.add('welcome-open');document.querySelector('#welcome button').focus()}function openPayment(){if(!total())return;$('payItems').innerHTML=menu.filter(p=>cart[p.id]).map(p=>`<p>${cart[p.id]} × ${esc(p.name)} — ${money(p.price*cart[p.id])}</p>`).join('');$('payTotal').textContent='Total: '+money(total());$('ordering').hidden=true;payment.hidden=false;window.scrollTo(0,0)}function backPayment(){payment.hidden=true;$('ordering').hidden=false;window.scrollTo(0,0)}window.addEventListener('storage',e=>{if(e.key===priceKey||e.key===salesKey){loadPrices();renderMenu();renderCart();if(!payment.hidden)openPayment()}});setInterval(()=>{const next=catalog();if(JSON.stringify(next)!==JSON.stringify(menu)){menuCache=next;menu=next;for(const id in cart)if(!menu.some(p=>String(p.id)===id))delete cart[id];renderMenu();renderCart();if(!payment.hidden){if(total())openPayment();else backPayment();}}},1500);
+const imageByCategory={
+  'Casquinhas':'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&auto=format&fit=crop',
+  'Sorvetes':'https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=800&auto=format&fit=crop',
+  'Milkshakes':'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800&auto=format&fit=crop',
+  'Combos':'https://images.unsplash.com/photo-1560008581-09826d1de69e?w=800&auto=format&fit=crop',
+  'Novidades':'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=800&auto=format&fit=crop'
+};
+// Credenciais demonstrativas. Altere estes dois valores para personalizar o acesso.
+const ADMIN_EMAIL='admin@mixgelado.com';
+const ADMIN_PASSWORD='1234';
+document.addEventListener('DOMContentLoaded',()=>{const f=document.getElementById('loginForm');if(f)f.addEventListener('submit',loginAdmin);});
+let adminAuthenticated=false;
+function openAdmin(){
+  $('welcome').hidden=true; $('ordering').inert=true; $('ordering').hidden=true; $('payment').hidden=true;
+  $('admin').hidden=true; $('adminLogin').hidden=false; $('loginForm').reset(); $('loginStatus').textContent='';
+  document.body.classList.remove('welcome-open'); window.scrollTo(0,0); $('adminEmail').focus();
+}
+function loginAdmin(event){
+  if(event && typeof event.preventDefault==='function') event.preventDefault();
+  const email=String($('adminEmail').value||'').trim().toLowerCase();
+  const password=String($('adminPassword').value||'').trim();
+  const status=$('loginStatus');
+  if(email===ADMIN_EMAIL.toLowerCase() && password===ADMIN_PASSWORD){
+    adminAuthenticated=true;
+    $('adminLogin').hidden=true;
+    $('admin').hidden=false;
+    status.textContent='';
+    renderAdmin();
+    window.scrollTo(0,0);
+    return false;
+  }
+  status.textContent='E-mail ou senha incorretos. Confira os dados e tente novamente.';
+  $('adminPassword').value='';
+  $('adminPassword').focus();
+  return false;
+}
+function cancelAdminLogin(){ $('adminLogin').hidden=true; $('ordering').hidden=false; $('ordering').inert=false; showWelcome(); }
+function logoutAdmin(){ adminAuthenticated=false; $('admin').hidden=true; openAdmin(); }
+function closeAdmin(){ adminAuthenticated=false; $('admin').hidden=true; $('adminLogin').hidden=true; $('ordering').hidden=false; $('ordering').inert=false; showWelcome(); }
+function persistCatalog(){
+  try{
+    const payload=JSON.stringify(menu);
+    localStorage.setItem(key,payload);
+    const check=localStorage.getItem(key);
+    if(check!==payload) throw new Error('A gravação não foi confirmada pelo navegador.');
+    menuCache=JSON.parse(check);
+    return true;
+  }catch(e){
+    console.error('Falha ao salvar catálogo:',e);
+    $('adminStatus').textContent='Não foi possível salvar neste navegador. Reduza o tamanho das imagens e tente novamente.';
+    notify('Falha ao salvar. O navegador pode estar sem espaço para armazenamento.');
+    return false;
+  }
+}
+function clearProductForm(){ $('adminForm').reset();$('editId').value='';$('saveProductBtn').textContent='＋ Salvar produto';$('adminStatus').textContent='';}
+function renderAdmin(){
+  if(!adminAuthenticated)return;
+  $('adminProducts').innerHTML=menu.map(p=>`<div class="admin-row"><div style="min-width:0;flex:1"><b>${esc(p.name)}</b><br><small>${esc(p.cat)} • ${money(p.price)}</small></div><button type="button" onclick="editProduct(${Number(p.id)})" style="padding:9px 12px">Editar</button><button type="button" class="secondary" onclick="deleteProduct(${Number(p.id)})" style="padding:9px 12px">Excluir</button></div>`).join('')||'<p>Nenhum produto cadastrado.</p>';
+}
+function editProduct(id){if(!adminAuthenticated)return;const p=menu.find(x=>Number(x.id)===Number(id));if(!p)return;$('editId').value=p.id;$('pName').value=p.name;$('pPrice').value=(p.price/100).toFixed(2);$('pCat').value=p.cat;$('pDesc').value=p.desc||'';$('pImage').value=(p.image&&!p.image.startsWith('data:'))?p.image:'';$('pTrend').checked=!!p.trend;$('pFresh').checked=!!p.fresh;$('saveProductBtn').textContent='Salvar alterações';$('adminStatus').textContent='Editando: '+p.name;window.scrollTo(0,0)}
+let productSaveInProgress=false;
+async function saveProduct(event){
+ if(event && typeof event.preventDefault==='function') event.preventDefault();
+ if(productSaveInProgress) return false;
+ if(!adminAuthenticated){
+   $('adminStatus').textContent='Faça login para salvar alterações.';
+   return false;
+ }
+ const name=$('pName').value.trim();
+ const price=Math.round(Number($('pPrice').value)*100);
+ const cat=$('pCat').value;
+ if(!name || !Number.isFinite(price) || price<=0){
+   $('adminStatus').textContent='Preencha um nome e um preço válido antes de salvar.';
+   return false;
+ }
+
+ productSaveInProgress=true;
+ const button=$('saveProductBtn');
+ const oldButtonText=button.textContent;
+ button.disabled=true;
+ button.textContent='Salvando...';
+ $('adminStatus').textContent='Gravando alterações...';
+
+ try{
+   let image=$('pImage').value.trim();
+   const file=$('pFile').files[0];
+   if(file){
+     if(file.size>1500000) throw new Error('A imagem deve ter até 1,5 MB.');
+     image=await new Promise((resolve,reject)=>{
+       const reader=new FileReader();
+       reader.onload=()=>resolve(reader.result);
+       reader.onerror=()=>reject(new Error('Não foi possível ler a imagem.'));
+       reader.readAsDataURL(file);
+     });
+   }
+
+   const editingId=$('editId').value;
+   const id=editingId ? Number(editingId) : Math.max(0,...menu.map(p=>Number(p.id)||0))+1;
+   const existing=menu.find(p=>Number(p.id)===id);
+   if(!image) image=(existing && existing.image) || imageByCategory[cat] || '';
+
+   const product={
+     id, name, price, cat,
+     desc:$('pDesc').value.trim(),
+     image,
+     icon:(existing && existing.icon) || '🍦',
+     trend:$('pTrend').checked,
+     fresh:$('pFresh').checked
+   };
+
+   const previous=menu.map(p=>({...p}));
+   if(existing) menu=menu.map(p=>Number(p.id)===id ? product : p);
+   else menu.push(product);
+
+   // Persiste primeiro e só confirma quando a leitura de volta comprova a gravação.
+   if(!persistCatalog()){
+     menu=previous;
+     throw new Error('O navegador não confirmou o salvamento. Tente novamente.');
+   }
+
+   // Recarrega a cópia gravada, garantindo que a interface use os dados persistidos.
+   const saved=JSON.parse(localStorage.getItem(key));
+   if(!Array.isArray(saved) || !saved.some(p=>Number(p.id)===id && p.name===name && Number(p.price)===price)){
+     menu=previous;
+     throw new Error('A conferência dos dados salvos falhou.');
+   }
+   menu=saved;
+   menuCache=saved.map(p=>({...p}));
+
+   renderMenu();
+   renderCart();
+   renderAdmin();
+
+   if(!editingId) clearProductForm();
+   $('adminStatus').textContent='Salvo com sucesso';
+   notify('Salvo com sucesso');
+   return false;
+ }catch(error){
+   console.error('Erro ao salvar produto:',error);
+   $('adminStatus').textContent=error.message || 'Não foi possível salvar. Tente novamente.';
+   notify('Não foi possível salvar as alterações.');
+   return false;
+ }finally{
+   productSaveInProgress=false;
+   button.disabled=false;
+   button.textContent=oldButtonText;
+ }
+}
+function deleteProduct(id){if(!adminAuthenticated)return;const p=menu.find(x=>Number(x.id)===Number(id));if(!p||!confirm('Excluir "'+p.name+'"?'))return;menu=menu.filter(x=>Number(x.id)!==Number(id));delete cart[id];if(persistCatalog()){renderMenu();renderCart();renderAdmin();$('adminStatus').textContent='Produto excluído.'}}
+document.addEventListener('keydown',e=>{if(e.shiftKey&&e.key.toLowerCase()==='a'){e.preventDefault();if($('admin').hidden&&$('adminLogin').hidden)openAdmin();else closeAdmin()}});
+</script></body></html>
